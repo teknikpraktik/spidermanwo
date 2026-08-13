@@ -1,5 +1,4 @@
-import { ExerciseFigure } from '../components/ExerciseFigure'
-import { EXERCISES } from '../components/ExerciseList'
+import { ExerciseStrip } from '../components/ExerciseStrip'
 import { SpiderMark } from '../components/SpiderMark'
 import { WebBackdrop } from '../components/WebBackdrop'
 import type { Navigate } from '../lib/router'
@@ -23,17 +22,7 @@ export function HomePage({ onStart, navigate }: HomePageProps) {
       </header>
 
       <section className="workout-overview" aria-label="The workout">
-        <ul className="exercise-cards">
-          {EXERCISES.map((exercise) => (
-            <li key={exercise.key} className="exercise-card">
-              <ExerciseFigure exercise={exercise.key} className="exercise-card__figure" />
-              <p className="exercise-card__label">
-                <span className="exercise-card__reps display">{exercise.reps}</span>
-                <span className="exercise-card__name">{exercise.name}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
+        <ExerciseStrip withLabels />
 
         <p className="format-line">
           <span className="format-line__duration display">20 Minutes</span>

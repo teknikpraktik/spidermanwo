@@ -15,7 +15,8 @@ npm install
 npm run dev        # development server
 npm run build      # type-check and build to dist/
 npm run preview    # serve the production build (needed to test the service worker)
-npm run icons      # regenerate the icon set from scripts/generate-icons.mjs
+npm run icons      # regenerate the icon set
+npm run art        # re-cut the exercise drawings from art/spider-exercises.png
 ```
 
 Requires Node 20.19+ (Vite 7).
@@ -60,11 +61,17 @@ a failed save is reported on the results screen instead.
 
 ## Artwork and fonts
 
-Everything visual is original to this project: the spider mark, the web
-backdrop, and the three exercise figures are hand-authored SVG
-(`src/components/`, `scripts/generate-icons.mjs`). Anton and Barlow Condensed
-are self-hosted under the SIL Open Font License — see
-`public/fonts/OFL-NOTICE.txt`.
+Everything visual is original to this project. `art/spider-exercises.png` is the
+source drawing of the spider performing the three exercises;
+`scripts/prepare-exercise-art.mjs` finds the three panels in it, cuts them out,
+replaces the black background with transparency and exports them at a single
+shared scale, along with `panels.json` so a row of them keeps the proportions of
+the original drawing. The spider mark and web backdrop are hand-authored SVG.
+
+Type is Fredoka for headings and Nunito for everything else, both self-hosted
+variable fonts under the SIL Open Font License (`public/fonts/OFL-NOTICE.txt`).
+Every number in the app is set in Nunito: its digits are uniform width, so the
+timer does not shift sideways as it counts down.
 
 No Marvel, Spider-Man, Sony or Disney assets are used, referenced or required.
 "Spider Workout" is a working name.

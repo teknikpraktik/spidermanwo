@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { ExerciseList } from '../components/ExerciseList'
+import { ExerciseStrip } from '../components/ExerciseStrip'
 import { WorkoutTimer } from '../components/WorkoutTimer'
 import { WebBackdrop } from '../components/WebBackdrop'
 import { useWakeLock } from '../hooks/useWakeLock'
@@ -63,6 +64,8 @@ export function WorkoutPage({
           {rounds === 1 ? 'Round complete' : 'Rounds complete'}
         </span>
       </div>
+
+      <ExerciseStrip className="exercise-strip--workout" />
 
       <ExerciseList className="exercise-list--workout" />
 
