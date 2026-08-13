@@ -59,14 +59,37 @@ validation are skipped rather than allowed to break History.
 unavailable service worker or a failed IndexedDB write never block a workout;
 a failed save is reported on the results screen instead.
 
+## Colour system
+
+Every colour lives as a token in `:root` at the top of `src/styles/global.css`.
+No component carries a hex value of its own.
+
+| Role | Tokens | Where it appears |
+| --- | --- | --- |
+| Primary — normal actions | `--blue` `#1565C0`, `--blue-strong` `#0D47A1`, `--blue-hover`, `--blue-surface`, `--blue-line` | Start Workout, Done, links, back and nav controls, rep counts, the round counter, the Personal Best card, the sound toggle when on, focus rings |
+| Positive completion | `--green` `#2E7D32`, `--green-strong`, `--green-hover`, `--green-surface`, `--green-line` | Round Complete, GO!, the new personal best banner |
+| Error, destructive, negative status — and identity | `--red` `#D32F2F`, `--red-strong`, `--red-hover`, `--red-surface`, `--red-line` | Confirm buttons in destructive dialogs, Clear Workout History, warning notices, the final ten seconds, the "ended early" tag, the spider mark and the halftone dots |
+| Neutral | `--bg` `#F5F7FA`, `--surface` `#FFFFFF`, `--surface-sunken`, `--text` `#17202A`, `--text-secondary`, `--border`, `--border-strong` | Everything else, which is most of the screen |
+
+Red is never a general action colour. The one place it could be mistaken for one
+is the confirm button inside a destructive dialog, which is exactly what red is
+for.
+
+Contrast was measured on the rendered pages rather than assumed: every visible
+text element clears WCAG AA against the surface it actually sits on, the lowest
+being 4.92:1. Status is never carried by colour alone — the ended-early tag, the
+sound toggle and the final countdown all say what they mean in words.
+
 ## Artwork and fonts
 
 Everything visual is original to this project. `art/spider-exercises.png` is the
 source drawing of the spider performing the three exercises;
 `scripts/prepare-exercise-art.mjs` finds the three panels in it, cuts them out,
-replaces the black background with transparency and exports them at a single
-shared scale, along with `panels.json` so a row of them keeps the proportions of
-the original drawing. The spider mark and web backdrop are hand-authored SVG.
+redraws the white line art in `--text` so it reads on light surfaces, replaces
+the black background with transparency and exports them at a single shared
+scale, along with `panels.json` so a row of them keeps the proportions of the
+original drawing. The spider mark and web backdrop are hand-authored SVG, and
+`scripts/generate-icons.mjs` builds the icon set from the same mark.
 
 Type is Fredoka for headings and Nunito for everything else, both self-hosted
 variable fonts under the SIL Open Font License (`public/fonts/OFL-NOTICE.txt`).

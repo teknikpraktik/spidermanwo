@@ -1,7 +1,8 @@
 /**
  * Cuts the source exercise drawing (art/spider-exercises.png) into one image
- * per exercise and turns the black background into transparency, so the line
- * art sits directly on the app's own background.
+ * per exercise, redraws the white line art in the app's ink colour and turns
+ * the black background into transparency, so each drawing sits directly on a
+ * card with no box around it.
  *
  * Run with: npm run art
  */
@@ -16,6 +17,8 @@ const outDir = join(root, 'src', 'assets', 'exercises')
 
 /** Ink below this level is background, not drawing. */
 const INK_THRESHOLD = 40
+/** The drawing colour: --text from the theme, so it reads on light surfaces. */
+const INK = { red: 0x17, green: 0x20, blue: 0x2a }
 /** A vertical band this wide with no ink separates two panels. */
 const GAP_COLUMNS = 60
 const PADDING = 12
@@ -84,8 +87,8 @@ function verticalBounds(left, right) {
 }
 
 /**
- * Rebuilds the crop as white artwork whose alpha is the original brightness.
- * Anti-aliased edges stay soft instead of turning into black fringing.
+ * Rebuilds the crop as ink-coloured artwork whose alpha is the original
+ * brightness. Anti-aliased edges stay soft instead of fringing.
  */
 async function toWhiteOnTransparent(region) {
   const { data: grey, info: cropInfo } = await sharp(source)
@@ -97,9 +100,9 @@ async function toWhiteOnTransparent(region) {
   const rgba = Buffer.alloc(cropInfo.width * cropInfo.height * 4)
   for (let i = 0; i < grey.length; i++) {
     const target = i * 4
-    rgba[target] = 255
-    rgba[target + 1] = 255
-    rgba[target + 2] = 255
+    rgba[target] = INK.red
+    rgba[target + 1] = INK.green
+    rgba[target + 2] = INK.blue
     rgba[target + 3] = grey[i]
   }
 

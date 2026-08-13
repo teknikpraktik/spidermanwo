@@ -1,8 +1,14 @@
 /* ---------------------------------------------------------------------------
-   Spiderman Workout — rounded comic-book design system.
-   Deep navy ground, green for the actions that get you training, red for
-   identity and results, off-white type. Soft geometry, no sharp corners.
-   All artwork is original; no franchise assets are used.
+   Spiderman Workout — light comic-book design system.
+
+   Colour roles, not colour decoration:
+     blue   — every normal action, selection and link (the primary colour)
+     green  — positive completion: a finished round, a new personal best
+     red    — errors, destructive actions, negative status, and the spider mark
+     neutral— the surfaces the interface is actually made of
+
+   Most of the screen is neutral. Blue carries the interaction, red appears in
+   small doses so it keeps its meaning and its Spider-Man association.
 --------------------------------------------------------------------------- */
 
 @font-face {
@@ -22,25 +28,42 @@
 }
 
 :root {
-  --ink: #070b18;
-  --navy: #0d1329;
-  --navy-raised: #18213f;
-  --navy-soft: #1f2a4d;
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.22);
+  /* Primary: normal actions, navigation, selection, focus. */
+  --blue: #1565c0;
+  --blue-strong: #0d47a1;
+  --blue-hover: #12559f;
+  --blue-surface: #eaf1fb;
+  --blue-line: #c3daf4;
 
-  --red: #e4002b;
-  --red-bright: #ff2d4f;
-  --red-deep: #8f0019;
+  /* Positive completion. */
+  --green: #2e7d32;
+  --green-strong: #1f5c23;
+  --green-hover: #276b2a;
+  --green-surface: #e9f4ea;
+  --green-line: #bfdfc2;
 
-  /* The controls that get you training read as "go", not "stop". */
-  --go: #0a9159;
-  --go-bright: #16b16f;
-  --go-deep: #05613a;
+  /* Errors, destructive actions, negative status — and the spider itself. */
+  --red: #d32f2f;
+  --red-strong: #a02424;
+  --red-hover: #b82a2a;
+  --red-surface: #fdecec;
+  --red-line: #f2c7c7;
 
-  --white: #f4f7fd;
-  --muted: #a3b0d0;
-  --blue: #6f9bff;
+  /* Neutrals: the bulk of the interface. */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-sunken: #eef1f6;
+  --text: #17202a;
+  /* Two steps darker than the #667085 in the brief: at that value, secondary
+     text on the blue tinted surfaces measured 4.38:1, just under AA. This
+     clears 4.5:1 on every surface in the app and is visually the same grey. */
+  --text-secondary: #5d6880;
+  --border: #dfe4ec;
+  --border-strong: #c4ccda;
+
+  --shadow-sm: 0 1px 2px rgba(23, 32, 42, 0.06), 0 1px 3px rgba(23, 32, 42, 0.07);
+  --shadow-md: 0 6px 16px rgba(23, 32, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(23, 32, 42, 0.12);
 
   --font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
@@ -50,12 +73,10 @@
   --radius-lg: 28px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 18px 40px rgba(3, 6, 16, 0.5);
-
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -74,11 +95,15 @@ body,
   min-height: 100%;
 }
 
+/* The page colour is set on the root element as well, so overscrolling past
+   either end of the page shows the same background rather than white. */
+html {
+  background-color: var(--bg);
+}
+
 body {
-  background-color: var(--navy);
-  background-image: radial-gradient(120% 78% at 50% 0%, #1b2550 0%, var(--navy) 58%, var(--ink) 100%);
-  background-attachment: fixed;
-  color: var(--white);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 17px;
@@ -170,9 +195,9 @@ img {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-image: radial-gradient(circle at center, rgba(228, 0, 43, 0.5) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle at center, var(--red) 1px, transparent 1.4px);
   background-size: 12px 12px;
-  opacity: 0.16;
+  opacity: 0.1;
   -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
   mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
 }
@@ -183,7 +208,8 @@ img {
   width: 108vw;
   max-width: 620px;
   aspect-ratio: 1;
-  color: rgba(255, 255, 255, 0.14);
+  color: var(--blue-line);
+  opacity: 0.75;
   pointer-events: none;
 }
 
@@ -207,14 +233,14 @@ img {
 .masthead {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
+/* Red is the identity colour here and almost nowhere else. */
 .masthead__mark {
-  width: 52px;
+  width: clamp(62px, 17vw, 78px);
   flex: none;
   color: var(--red);
-  filter: drop-shadow(0 0 20px rgba(228, 0, 43, 0.35));
 }
 
 .masthead__title {
@@ -224,7 +250,7 @@ img {
 
 .masthead__title span {
   display: block;
-  color: var(--red);
+  color: var(--blue);
 }
 
 .workout-overview {
@@ -241,9 +267,9 @@ img {
   gap: 12px;
   padding: 16px 16px 14px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(165deg, var(--navy-soft) 0%, rgba(13, 19, 41, 0.9) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px var(--line),
-    var(--shadow-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .exercise-strip__item {
@@ -261,7 +287,6 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
 }
 
 .exercise-strip__label {
@@ -274,8 +299,7 @@ img {
 
 .exercise-strip__reps {
   font-size: clamp(1.4rem, 6vw, 1.9rem);
-  font-weight: 600;
-  color: var(--red);
+  color: var(--blue);
 }
 
 .exercise-strip__name {
@@ -283,7 +307,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -293,7 +317,9 @@ img {
   gap: 14px;
   padding: 8px 16px 6px;
   background: none;
+  border: 0;
   box-shadow: none;
+  opacity: 0.7;
   /* Height-driven, so a short screen simply gets a smaller strip. */
   max-width: min(100%, 46vh);
   margin-inline: auto;
@@ -302,15 +328,18 @@ img {
 .format-line {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 2px;
   padding: 14px 18px;
+  text-align: center;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, rgba(228, 0, 43, 0.16), rgba(31, 42, 77, 0.7));
-  border: 1px solid var(--line);
+  background: var(--blue-surface);
+  border: 1px solid var(--blue-line);
 }
 
 .format-line__duration {
   font-size: clamp(1.5rem, 7vw, 2rem);
+  color: var(--blue-strong);
 }
 
 .format-line__rule {
@@ -318,7 +347,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .home-actions {
@@ -353,105 +382,144 @@ img {
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
-  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease,
+    color 120ms ease;
 }
 
-/* The two hero buttons share a look: a green rounded slab with a solid bottom
-   edge that compresses when pressed. Green is the colour of doing the workout;
-   red is reserved for identity and for results. */
+.btn:disabled {
+  cursor: not-allowed;
+  color: var(--text-secondary);
+  background: var(--surface-sunken);
+  box-shadow: none;
+  transform: none;
+  opacity: 0.7;
+}
+
+/* The two hero buttons share a shape: a rounded slab with a solid bottom edge
+   that compresses when pressed. Start is the primary action, so it is blue;
+   Round Complete marks something finished, so it is green. */
 .btn--start,
 .btn--round-complete {
   width: 100%;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--white);
+  color: #ffffff;
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, var(--go-bright) 0%, var(--go) 62%);
 }
 
 .btn--start {
   font-size: clamp(1.6rem, 7.5vw, 2.1rem);
   padding: 18px 22px;
-  box-shadow: 0 7px 0 var(--go-deep), var(--shadow-soft);
+  background: var(--blue);
+  box-shadow: 0 6px 0 var(--blue-strong), var(--shadow-md);
+}
+
+.btn--start:hover {
+  background: var(--blue-hover);
+}
+
+.btn--start:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--blue-strong);
+  background: var(--blue-strong);
 }
 
 .btn--round-complete {
   font-size: min(clamp(1.6rem, 9vw, 2.7rem), 8.5vh);
-  box-shadow: 0 9px 0 var(--go-deep), var(--shadow-soft);
+  background: var(--green);
+  box-shadow: 0 8px 0 var(--green-strong), var(--shadow-md);
 }
 
-.btn--start:active {
-  transform: translateY(5px);
-  box-shadow: 0 3px 0 var(--go-deep);
-  background: var(--go-bright);
+.btn--round-complete:hover {
+  background: var(--green-hover);
 }
 
 .btn--round-complete:active {
-  transform: translateY(6px);
-  box-shadow: 0 3px 0 var(--go-deep);
-  background: var(--go-bright);
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 var(--green-strong);
+  background: var(--green-strong);
 }
 
+/* Solid primary, used where the hero slab would be too much. */
 .btn--solid {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--blue);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--solid:hover {
+  background: var(--blue-hover);
 }
 
 .btn--solid:active {
-  background: var(--muted);
+  background: var(--blue-strong);
 }
 
 .btn--ghost {
-  color: var(--white);
-  background: rgba(31, 42, 77, 0.72);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--blue-strong);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.btn--ghost:hover {
+  background: var(--blue-surface);
+  box-shadow: inset 0 0 0 1px var(--blue-line);
 }
 
 .btn--ghost:active {
-  background: var(--navy-raised);
+  background: var(--blue-surface);
 }
 
 .btn--link {
-  color: var(--muted);
+  color: var(--blue);
   font-size: 0.95rem;
 }
 
 .btn--link:hover {
-  color: var(--white);
-  background: rgba(31, 42, 77, 0.6);
+  background: var(--blue-surface);
 }
 
 .btn--back {
   align-self: flex-start;
   padding: 8px 14px;
   margin-left: -14px;
-  color: var(--muted);
+  color: var(--blue);
   font-size: 0.9rem;
 }
 
 .btn--back:hover {
-  color: var(--white);
-  background: rgba(31, 42, 77, 0.6);
+  background: var(--blue-surface);
 }
 
+/* Destructive confirmation only. */
 .btn--danger {
   background: var(--red);
-  color: var(--white);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--danger:hover {
+  background: var(--red-hover);
 }
 
 .btn--danger:active {
-  background: var(--red-bright);
+  background: var(--red-strong);
 }
 
 .btn--danger-outline {
-  color: var(--red-bright);
-  background: rgba(228, 0, 43, 0.1);
-  box-shadow: inset 0 0 0 2px rgba(228, 0, 43, 0.55);
+  color: var(--red-strong);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--red-line);
+}
+
+.btn--danger-outline:hover {
+  background: var(--red-surface);
+  box-shadow: inset 0 0 0 2px var(--red);
 }
 
 .btn--danger-outline:active {
-  background: rgba(228, 0, 43, 0.22);
+  background: var(--red-surface);
 }
 
 /* --- Start countdown ---------------------------------------------------- */
@@ -468,19 +536,17 @@ img {
   font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .countdown__value {
   font-size: min(46vw, 38vh);
-  font-weight: 600;
-  color: var(--white);
-  font-variant-numeric: tabular-nums;
+  color: var(--blue-strong);
   animation: countdown-pop 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
 .countdown__value.is-go {
-  color: var(--go-bright);
+  color: var(--green);
   font-size: min(30vw, 26vh);
 }
 
@@ -515,14 +581,12 @@ img {
 .timer__value {
   /* Bounded by height as well as width so a short viewport still fits. */
   font-size: min(clamp(3rem, 19vw, 5.4rem), 16vh);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
-  letter-spacing: 0.01em;
+  color: var(--text);
 }
 
+/* Running out of time is a warning, which is what red is for. */
 .timer--final .timer__value {
-  color: var(--red-bright);
+  color: var(--red);
   animation: final-pulse 1s steps(2, jump-none) infinite;
 }
 
@@ -532,7 +596,7 @@ img {
     opacity: 1;
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.35;
   }
 }
 
@@ -550,7 +614,7 @@ img {
 @keyframes final-frame {
   0%,
   100% {
-    opacity: 0.85;
+    opacity: 0.8;
   }
   50% {
     opacity: 0.2;
@@ -565,9 +629,7 @@ img {
 
 .round-counter__value {
   font-size: min(clamp(2.4rem, 15vw, 4rem), 12vh);
-  font-weight: 600;
-  color: var(--red);
-  font-variant-numeric: tabular-nums;
+  color: var(--blue);
   animation: round-pop 260ms cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
@@ -585,7 +647,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .exercise-list {
@@ -604,8 +666,7 @@ img {
 
 .exercise-list__reps {
   font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--white);
+  color: var(--blue);
   min-width: 2ch;
   text-align: right;
 }
@@ -615,7 +676,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
   min-width: 8.5ch;
   text-align: left;
 }
@@ -623,8 +684,8 @@ img {
 .exercise-list--workout {
   padding: clamp(6px, 1.6vh, 12px) 14px;
   border-radius: var(--radius);
-  background: rgba(24, 33, 63, 0.55);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .workout-actions {
@@ -645,17 +706,24 @@ img {
   max-height: 300px;
 }
 
+/* Neutral, not red: ending a workout early is a normal choice, and its
+   confirmation dialog carries the destructive styling. */
 .btn--end-workout {
   align-self: center;
   min-width: 60%;
-  color: var(--muted);
-  background: rgba(24, 33, 63, 0.6);
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-secondary);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
   font-size: 0.85rem;
 }
 
+.btn--end-workout:hover {
+  color: var(--text);
+  background: var(--surface-sunken);
+}
+
 .btn--end-workout:active {
-  background: var(--navy-raised);
+  background: var(--surface-sunken);
 }
 
 /* --- Results ------------------------------------------------------------ */
@@ -668,21 +736,45 @@ img {
 
 .results__heading {
   font-size: clamp(1.5rem, 7.5vw, 2.2rem);
+  color: var(--text);
 }
 
+/* Ending early is not a failure, so it is stated in words and set apart with
+   weight and colour rather than shouted in red. */
 .results__heading.is-early {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
+.results__rounds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.results__rounds-value {
+  font-size: min(40vw, 8rem);
+  color: var(--blue);
+  line-height: 1;
+}
+
+.results__rounds-label {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* A new best is a success, which is what green is for. */
 .pb-banner {
   align-self: center;
   padding: 9px 24px;
   border-radius: var(--radius-pill);
   font-size: clamp(1rem, 4.5vw, 1.35rem);
-  color: var(--white);
-  background: linear-gradient(180deg, var(--red-bright), var(--red));
+  color: #ffffff;
+  background: var(--green);
   transform: rotate(-2deg);
-  box-shadow: 0 6px 0 var(--red-deep), var(--shadow-soft);
+  box-shadow: 0 5px 0 var(--green-strong), var(--shadow-md);
   animation: pb-slam 380ms cubic-bezier(0.2, 1.5, 0.4, 1);
 }
 
@@ -697,28 +789,6 @@ img {
   }
 }
 
-.results__rounds {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.results__rounds-value {
-  font-size: min(40vw, 8rem);
-  font-weight: 600;
-  color: var(--red);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-.results__rounds-label {
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .results__breakdown {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -726,8 +796,8 @@ img {
   margin: 0;
   padding: 14px 10px;
   border-radius: var(--radius);
-  background: rgba(24, 33, 63, 0.55);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .results__breakdown li {
@@ -738,6 +808,7 @@ img {
 
 .results__breakdown-value {
   font-size: clamp(1.3rem, 6vw, 1.8rem);
+  color: var(--text);
 }
 
 .results__breakdown-name {
@@ -745,15 +816,16 @@ img {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .results__total {
   font-size: clamp(1.5rem, 7vw, 2rem);
+  color: var(--text);
 }
 
 .results__total span {
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 0.5em;
   letter-spacing: 0.1em;
 }
@@ -785,8 +857,8 @@ img {
 .pb-card {
   padding: 18px 22px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(150deg, rgba(228, 0, 43, 0.22), rgba(31, 42, 77, 0.8));
-  box-shadow: inset 0 0 0 1px rgba(228, 0, 43, 0.5), var(--shadow-soft);
+  background: var(--blue-surface);
+  border: 1px solid var(--blue-line);
 }
 
 .pb-card__label {
@@ -794,28 +866,28 @@ img {
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .pb-card__value {
   font-size: clamp(2rem, 11vw, 3rem);
-  color: var(--white);
+  color: var(--blue-strong);
 }
 
 .pb-card__value span {
   font-size: 0.4em;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .pb-card__date {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .pb-card__empty {
   font-size: clamp(1.1rem, 5.5vw, 1.5rem);
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .history-list {
@@ -828,26 +900,33 @@ img {
 .history-item {
   padding: 13px 18px;
   border-radius: var(--radius);
-  background: rgba(24, 33, 63, 0.6);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .history-item__date {
   font-size: 1.15rem;
+  color: var(--text);
 }
 
 .history-item__stats {
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
+/* A status, not an error: the word carries the meaning, the colour supports
+   it, and the tinted pill keeps it legible without shouting. */
 .history-item__flag {
-  margin-top: 3px;
-  font-size: 0.72rem;
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--red-bright);
+  color: var(--red-strong);
+  background: var(--red-surface);
 }
 
 .empty-state {
@@ -857,7 +936,7 @@ img {
   padding: 26px 22px;
   text-align: center;
   border-radius: var(--radius-lg);
-  border: 2px dashed var(--line-strong);
+  border: 2px dashed var(--border-strong);
 }
 
 .empty-state__title {
@@ -865,7 +944,7 @@ img {
 }
 
 .empty-state__body {
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .setting-row {
@@ -875,8 +954,8 @@ img {
   gap: 16px;
   padding: 18px;
   border-radius: var(--radius);
-  background: rgba(24, 33, 63, 0.55);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .setting-row--stacked {
@@ -892,9 +971,10 @@ img {
 .setting-row__hint {
   margin-top: 2px;
   font-size: 0.88rem;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
+/* Selected state: blue, like every other selection in the app. */
 .switch {
   display: flex;
   align-items: center;
@@ -913,8 +993,8 @@ img {
   width: 60px;
   height: 32px;
   border-radius: var(--radius-pill);
-  background: var(--navy);
-  box-shadow: inset 0 0 0 2px var(--line-strong);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--border-strong);
   transition: background-color 140ms ease, box-shadow 140ms ease;
 }
 
@@ -925,38 +1005,42 @@ img {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--muted);
+  background: var(--text-secondary);
   transition: transform 140ms cubic-bezier(0.2, 1.4, 0.4, 1), background-color 140ms ease;
 }
 
 .switch[aria-checked='true'] .switch__track {
-  background: rgba(10, 145, 89, 0.3);
-  box-shadow: inset 0 0 0 2px var(--go-bright);
+  background: var(--blue-surface);
+  box-shadow: inset 0 0 0 2px var(--blue);
 }
 
 .switch[aria-checked='true'] .switch__thumb {
   transform: translateX(28px);
-  background: var(--go-bright);
+  background: var(--blue);
 }
 
+/* The label repeats the state in words, so the toggle never relies on colour
+   or position alone. */
 .switch__state {
   font-size: 1.1rem;
   min-width: 3ch;
   text-align: left;
+  color: var(--text);
 }
 
 .notice {
   padding: 13px 16px;
   border-radius: var(--radius-sm);
   font-size: 0.92rem;
-  color: var(--muted);
-  background: rgba(24, 33, 63, 0.75);
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  background: var(--blue-surface);
+  border: 1px solid var(--blue-line);
 }
 
 .notice--warning {
-  color: var(--white);
-  box-shadow: inset 0 0 0 1px rgba(228, 0, 43, 0.55);
+  background: var(--red-surface);
+  border-color: var(--red-line);
+  color: var(--red-strong);
 }
 
 /* --- Dialog ------------------------------------------------------------- */
@@ -969,7 +1053,7 @@ img {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(3, 6, 16, 0.82);
+  background: rgba(23, 32, 42, 0.45);
   animation: fade-in 140ms ease-out;
 }
 
@@ -988,8 +1072,8 @@ img {
   padding: 24px 22px;
   text-align: center;
   border-radius: var(--radius-lg);
-  background: linear-gradient(165deg, var(--navy-soft), var(--navy-raised));
-  box-shadow: inset 0 0 0 2px var(--line-strong), 0 24px 60px rgba(0, 0, 0, 0.6);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
   animation: dialog-rise 180ms cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 
@@ -1010,7 +1094,7 @@ img {
 
 .dialog__body {
   margin-top: 8px;
-  color: var(--muted);
+  color: var(--text-secondary);
 }
 
 .dialog__actions {
@@ -1061,6 +1145,6 @@ img {
   }
 
   .is-final-countdown::after {
-    opacity: 0.85;
+    opacity: 0.8;
   }
 }

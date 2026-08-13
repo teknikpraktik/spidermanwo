@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0b1023" />
+  <rect width="512" height="512" rx="96" fill="#ffffff" />
   <g transform="translate(256 256) scale(1.06) translate(-256 -256)">
     
-  <g fill="none" stroke="#e4002b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#d32f2f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
     <g><path d="M 274 214 C 312 188 346 176 374 198" /><path d="M 277 238 C 320 226 358 226 388 250" /><path d="M 277 262 C 320 262 358 272 384 300" /><path d="M 272 284 C 310 296 342 316 361 348" /></g>
     <g transform="translate(512 0) scale(-1 1)"><path d="M 274 214 C 312 188 346 176 374 198" /><path d="M 277 238 C 320 226 358 226 388 250" /><path d="M 277 262 C 320 262 358 272 384 300" /><path d="M 272 284 C 310 296 342 316 361 348" /></g>
   </g>
-  <g fill="#e4002b">
+  <g fill="#d32f2f">
     <ellipse cx="256" cy="288" rx="36" ry="50" />
     <ellipse cx="256" cy="226" rx="25" ry="29" />
   </g>

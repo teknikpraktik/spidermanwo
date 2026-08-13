@@ -14,10 +14,11 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public', 'icons')
 
-const INK = '#0b1023'
-const NAVY = '#131d3d'
-const STRAND = '#26325e'
-const RED = '#e4002b'
+// Theme colours: a light field, a blue web and the red spider on top.
+const SURFACE = '#ffffff'
+const SURFACE_EDGE = '#e4edfa'
+const STRAND = '#9ec4ec'
+const RED = '#d32f2f'
 
 /** Radial + sagging-ring web pattern centred on the canvas. */
 function web({ cx, cy, radius, rings = 3, spokes = 8, width = 3 }) {
@@ -71,8 +72,8 @@ function icon({ scale = 1, background = true } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <radialGradient id="bg" cx="50%" cy="42%" r="72%">
-      <stop offset="0%" stop-color="${NAVY}" />
-      <stop offset="100%" stop-color="${INK}" />
+      <stop offset="0%" stop-color="${SURFACE}" />
+      <stop offset="100%" stop-color="${SURFACE_EDGE}" />
     </radialGradient>
   </defs>
   ${background ? `<rect width="512" height="512" fill="url(#bg)" />` : ''}
@@ -84,7 +85,7 @@ function icon({ scale = 1, background = true } = {}) {
 }
 
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="${INK}" />
+  <rect width="512" height="512" rx="96" fill="${SURFACE}" />
   <g transform="translate(256 256) scale(1.06) translate(-256 -256)">
     ${spider()}
   </g>
