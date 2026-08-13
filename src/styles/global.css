@@ -1,0 +1,962 @@
+/* ---------------------------------------------------------------------------
+   Spider Workout — comic-inspired design system.
+   Deep navy ground, one strong red, off-white type, restrained blue for focus.
+   All artwork is original vector work; no franchise assets are used.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Anton';
+  src: url('/fonts/anton-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-600-latin.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-700-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #070b18;
+  --navy: #0b1023;
+  --navy-raised: #121a35;
+  --line: #26325e;
+  --red: #e4002b;
+  --red-bright: #ff2d4f;
+  --red-deep: #8f0019;
+  --white: #f3f6fc;
+  --muted: #9aa7c8;
+  --blue: #5b8cff;
+
+  --font-display: 'Anton', 'Arial Narrow', 'Haettenschweiler', system-ui, sans-serif;
+  --font-body: 'Barlow Condensed', 'Roboto Condensed', system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--navy);
+  background-image: radial-gradient(120% 80% at 50% 0%, #16204a 0%, var(--navy) 55%, var(--ink) 100%);
+  background-attachment: fixed;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* --- Screen shell ------------------------------------------------------- */
+
+.screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+  min-height: 100dvh;
+  padding: calc(var(--safe-top) + 22px) 20px calc(var(--safe-bottom) + 22px);
+  overflow: hidden;
+}
+
+/* Halftone texture: comic print, kept faint enough to never fight with text. */
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(circle at center, rgba(228, 0, 43, 0.55) 1px, transparent 1.4px);
+  background-size: 11px 11px;
+  opacity: 0.18;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+  mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+}
+
+.web-backdrop {
+  position: absolute;
+  z-index: -1;
+  width: 108vw;
+  max-width: 620px;
+  aspect-ratio: 1;
+  color: var(--line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.web-backdrop--top-left {
+  top: -12vw;
+  left: -34vw;
+}
+
+.web-backdrop--top-right {
+  top: -14vw;
+  right: -34vw;
+  transform: scaleX(-1);
+}
+
+/* --- Home --------------------------------------------------------------- */
+
+.screen--home {
+  justify-content: space-between;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.masthead__mark {
+  width: 54px;
+  flex: none;
+  color: var(--red);
+  filter: drop-shadow(0 0 18px rgba(228, 0, 43, 0.35));
+}
+
+.masthead__title {
+  font-size: clamp(2.1rem, 11vw, 3rem);
+  letter-spacing: 0.005em;
+}
+
+.masthead__title span {
+  display: block;
+  color: var(--red);
+}
+
+.workout-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.exercise-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 6px 14px;
+  background: linear-gradient(180deg, var(--navy-raised) 0%, rgba(11, 16, 35, 0.9) 100%);
+  border: 2px solid var(--line);
+  /* Angular comic panel corner. */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.exercise-card__figure {
+  width: 100%;
+  max-width: 92px;
+}
+
+.exercise-card__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.exercise-card__reps {
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  color: var(--red);
+}
+
+.exercise-card__name {
+  font-size: 0.82rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.format-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-left: 5px solid var(--red);
+  background: rgba(18, 26, 53, 0.75);
+}
+
+.format-line__duration {
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+}
+
+.format-line__rule {
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid transparent;
+  background: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.btn--start,
+.btn--round-complete {
+  width: 100%;
+  color: var(--white);
+  background: var(--red);
+  border-color: var(--white);
+  box-shadow: 0 7px 0 var(--red-deep);
+  letter-spacing: 0.03em;
+}
+
+.btn--start {
+  font-size: clamp(1.9rem, 9vw, 2.5rem);
+  padding: 18px 20px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+}
+
+.btn--start:active,
+.btn--round-complete:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--red-deep);
+  background: var(--red-bright);
+}
+
+.btn--solid {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+.btn--solid:active {
+  background: var(--muted);
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  color: var(--white);
+  background: rgba(18, 26, 53, 0.6);
+}
+
+.btn--ghost:active {
+  background: var(--navy-raised);
+}
+
+.btn--link {
+  color: var(--muted);
+  border-color: transparent;
+  font-size: 0.95rem;
+}
+
+.btn--link:hover {
+  color: var(--white);
+}
+
+.btn--back {
+  align-self: flex-start;
+  padding: 8px 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.btn--back:hover {
+  color: var(--white);
+}
+
+.btn--danger {
+  background: var(--red);
+  color: var(--white);
+  border-color: var(--red);
+}
+
+.btn--danger:active {
+  background: var(--red-bright);
+}
+
+.btn--danger-outline {
+  color: var(--red-bright);
+  border-color: var(--red);
+  background: rgba(228, 0, 43, 0.08);
+}
+
+.btn--danger-outline:active {
+  background: rgba(228, 0, 43, 0.2);
+}
+
+/* --- Start countdown ---------------------------------------------------- */
+
+.screen--countdown {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100dvh;
+}
+
+.countdown__eyebrow {
+  font-size: 1rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.countdown__value {
+  font-size: min(52vw, 42vh);
+  color: var(--white);
+  animation: countdown-pop 320ms ease-out;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__value.is-go {
+  color: var(--red);
+  font-size: min(34vw, 30vh);
+}
+
+@keyframes countdown-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Workout ------------------------------------------------------------ */
+
+.screen--workout {
+  height: 100dvh;
+  gap: 10px;
+  text-align: center;
+  /* No scrolling while training: the layout flexes to fit instead. */
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer__value {
+  /* Bounded by height as well as width so a short viewport still fits. */
+  font-size: min(clamp(3.2rem, 21vw, 6rem), 17vh);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0.02em;
+}
+
+.timer--final .timer__value {
+  color: var(--red-bright);
+  animation: final-pulse 1s steps(2, jump-none) infinite;
+}
+
+@keyframes final-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.is-final-countdown::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 6px solid var(--red);
+  animation: final-frame 1s steps(2, jump-none) infinite;
+}
+
+@keyframes final-frame {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.round-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.round-counter__value {
+  font-size: min(clamp(2.6rem, 17vw, 4.6rem), 13vh);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  animation: round-pop 260ms ease-out;
+}
+
+@keyframes round-pop {
+  from {
+    transform: scale(1.35);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.round-counter__label {
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.exercise-list__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+}
+
+.exercise-list__reps {
+  font-size: 1.5rem;
+  color: var(--white);
+  min-width: 2ch;
+  text-align: right;
+}
+
+.exercise-list__name {
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 8.5ch;
+  text-align: left;
+}
+
+.exercise-list--workout {
+  padding: clamp(6px, 1.6vh, 12px) 0;
+  border-block: 2px solid var(--line);
+}
+
+.workout-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Takes the remaining height, so the button is as big as the screen allows
+     and End Workout can never be pushed out of reach. */
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Deliberate distance between the dominant control and the way out. */
+  gap: clamp(12px, 3vh, 22px);
+}
+
+.btn--round-complete {
+  flex: 1 1 auto;
+  min-height: 110px;
+  max-height: 300px;
+  font-size: min(clamp(1.7rem, 10vw, 3rem), 9vh);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.btn--end-workout {
+  align-self: center;
+  min-width: 60%;
+  color: var(--muted);
+  border-color: var(--line);
+  font-size: 0.9rem;
+}
+
+.btn--end-workout:active {
+  background: var(--navy-raised);
+}
+
+/* --- Results ------------------------------------------------------------ */
+
+.screen--results {
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.results__heading {
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
+}
+
+.results__heading.is-early {
+  color: var(--muted);
+}
+
+.pb-banner {
+  align-self: center;
+  padding: 8px 22px;
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+  color: var(--white);
+  background: var(--red);
+  transform: rotate(-2deg);
+  box-shadow: 4px 4px 0 var(--red-deep);
+  animation: pb-slam 380ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes pb-slam {
+  from {
+    transform: rotate(-2deg) scale(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-2deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.results__rounds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.results__rounds-value {
+  font-size: min(44vw, 9rem);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+}
+
+.results__rounds-label {
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.results__breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  border-block: 2px solid var(--line);
+}
+
+.results__breakdown li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.results__breakdown-value {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+}
+
+.results__breakdown-name {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.results__total {
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+}
+
+.results__total span {
+  color: var(--muted);
+  font-size: 0.55em;
+  letter-spacing: 0.12em;
+}
+
+.results__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* --- History and Settings ----------------------------------------------- */
+
+.screen--page {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-header__title {
+  font-size: clamp(2rem, 10vw, 2.8rem);
+}
+
+.pb-card {
+  padding: 18px 20px;
+  background: linear-gradient(140deg, rgba(228, 0, 43, 0.16), rgba(18, 26, 53, 0.85));
+  border: 2px solid var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.pb-card__label {
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pb-card__value {
+  font-size: clamp(2.4rem, 13vw, 3.6rem);
+  color: var(--white);
+}
+
+.pb-card__value span {
+  font-size: 0.42em;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.pb-card__date {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.pb-card__empty {
+  font-size: clamp(1.3rem, 6vw, 1.7rem);
+  color: var(--muted);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.history-item {
+  padding: 12px 16px;
+  background: rgba(18, 26, 53, 0.7);
+  border-left: 4px solid var(--line);
+}
+
+.history-item__date {
+  font-size: 1.25rem;
+}
+
+.history-item__stats {
+  font-size: 1rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.history-item__flag {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px 20px;
+  text-align: center;
+  border: 2px dashed var(--line);
+}
+
+.empty-state__title {
+  font-size: clamp(1.4rem, 7vw, 1.9rem);
+}
+
+.empty-state__body {
+  color: var(--muted);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 2px solid var(--line);
+}
+
+.setting-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.setting-row__label {
+  font-size: 1.4rem;
+}
+
+.setting-row__hint {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.switch__track {
+  position: relative;
+  display: block;
+  width: 60px;
+  height: 32px;
+  background: var(--navy-raised);
+  border: 2px solid var(--line);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: var(--muted);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.switch[aria-checked='true'] .switch__track {
+  background: rgba(228, 0, 43, 0.25);
+  border-color: var(--red);
+}
+
+.switch[aria-checked='true'] .switch__thumb {
+  transform: translateX(26px);
+  background: var(--red);
+}
+
+.switch__state {
+  font-size: 1.2rem;
+  min-width: 3ch;
+  text-align: left;
+}
+
+.notice {
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: rgba(18, 26, 53, 0.8);
+  border-left: 4px solid var(--line);
+}
+
+.notice--warning {
+  color: var(--white);
+  border-left-color: var(--red);
+}
+
+/* --- Dialog ------------------------------------------------------------- */
+
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 6, 16, 0.82);
+  animation: fade-in 140ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 22px 20px;
+  text-align: center;
+  background: var(--navy-raised);
+  border: 3px solid var(--white);
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.dialog__title {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+}
+
+.dialog__body {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.dialog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Very short viewports (landscape phones): scrolling beats clipping. */
+@media (max-height: 480px) {
+  .screen--workout {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+/* --- Larger screens ----------------------------------------------------- */
+
+@media (min-width: 700px) {
+  body {
+    font-size: 18px;
+  }
+
+  .screen {
+    max-width: 620px;
+    padding-inline: 32px;
+  }
+
+  .btn--round-complete {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  /* The final countdown must stay visible without motion. */
+  .timer--final .timer__value {
+    opacity: 1;
+  }
+
+  .is-final-countdown::after {
+    opacity: 0.85;
+  }
+}

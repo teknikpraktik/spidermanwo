@@ -1,0 +1,7 @@
+Anton and Barlow Condensed are licensed under the SIL Open Font License 1.1.
+Anton: (c) Vernon Adams, Cyreal, and the Anton Project Authors.
+Barlow Condensed: (c) The Barlow Project Authors (https://github.com/jpt/barlow).
+Full license text: https://openfontlicense.org
+
+These fonts are self-hosted so the application works offline. They are not
+associated with, and are not copies of, any franchise or product typography.

@@ -1,0 +1,76 @@
+# Spider Workout
+
+One workout. No settings to fiddle with, no account, no cloud.
+
+> **5 Pull Ups. 10 Push Ups. 15 Air Squats.**
+> As many complete rounds as possible in **20 minutes**.
+
+An installable PWA that works offline and keeps every workout on the device it
+was performed on.
+
+## Running it
+
+```bash
+npm install
+npm run dev        # development server
+npm run build      # type-check and build to dist/
+npm run preview    # serve the production build (needed to test the service worker)
+npm run icons      # regenerate the icon set from scripts/generate-icons.mjs
+```
+
+Requires Node 20.19+ (Vite 7).
+
+## How it is built
+
+| Area | Choice |
+| --- | --- |
+| Stack | React 19 + TypeScript + Vite |
+| Runtime dependencies | React only — routing, storage and audio are ~400 lines of local code |
+| History | IndexedDB (`spider-workout` → `workouts`) |
+| Preferences and in-progress session | localStorage, read synchronously on first paint |
+| Offline | `vite-plugin-pwa` (Workbox `generateSW`), precached app shell, fonts and icons |
+| Audio | Web Audio oscillators — no audio files |
+
+### The parts worth knowing about
+
+**The timer is wall-clock based.** `src/components/WorkoutTimer.tsx` stores an
+absolute `targetEndAt` and renders `targetEndAt - Date.now()` on every tick, so
+throttled timers, dropped frames or a backgrounded tab cannot stretch or shrink
+the 20 minutes. It also recalculates on `visibilitychange`, and lives in its own
+memoised component so ticking repaints the digits rather than the whole screen.
+
+**A workout in progress survives a reload.** The active session
+(`id`, `startedAt`, `targetEndAt`, `completedRounds`) is written to localStorage
+on every round. On startup the app restores it, or — if its end time has already
+passed — finalises it at the time it actually ended. The session id becomes the
+record id, so finalising twice overwrites one row instead of creating two.
+
+**Personal Best is derived, never stored.** It is the highest `completedRounds`
+among records with `status: "completed"`, computed on read. Clearing history
+therefore clears the PB with no separate value to keep in sync. Workouts ended
+early are saved and listed, but never qualify.
+
+**`completedRounds` is canonical.** Rep totals are recomputed from it on every
+read in `src/lib/db.ts`, so stored totals cannot drift. Records that fail
+validation are skipped rather than allowed to break History.
+
+**Failures stay out of the way.** Missing audio, a refused Wake Lock, an
+unavailable service worker or a failed IndexedDB write never block a workout;
+a failed save is reported on the results screen instead.
+
+## Artwork and fonts
+
+Everything visual is original to this project: the spider mark, the web
+backdrop, and the three exercise figures are hand-authored SVG
+(`src/components/`, `scripts/generate-icons.mjs`). Anton and Barlow Condensed
+are self-hosted under the SIL Open Font License — see
+`public/fonts/OFL-NOTICE.txt`.
+
+No Marvel, Spider-Man, Sony or Disney assets are used, referenced or required.
+"Spider Workout" is a working name.
+
+## Deployment
+
+Deployed on Vercel as a static build. `vercel.json` sends unknown paths to
+`index.html` for client-side routing, keeps `sw.js` uncached, and marks hashed
+assets immutable.
