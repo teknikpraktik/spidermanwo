@@ -16,7 +16,7 @@ export function HomePage({ onStart, navigate }: HomePageProps) {
       <header className="masthead">
         <SpiderMark className="masthead__mark" />
         <h1 className="masthead__title display">
-          Spider
+          Spiderman
           <span>Workout</span>
         </h1>
       </header>

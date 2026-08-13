@@ -40,7 +40,8 @@ export function SettingsPage({ preferences, onChangePreferences, navigate }: Set
         <div>
           <p className="setting-row__label display">Sound</p>
           <p className="setting-row__hint">
-            Cues for the start countdown, the final ten seconds and the finish.
+            Cues for the start countdown, each completed round, the final ten seconds and the
+            finish.
           </p>
         </div>
         <button

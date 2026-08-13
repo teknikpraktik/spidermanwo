@@ -6,6 +6,8 @@
  * session), which is exactly what localStorage is good at. Workout history
  * lives in IndexedDB instead — see `db.ts`.
  */
+// Storage identifiers deliberately keep their original spelling: renaming them
+// would orphan the history and preferences already saved on a device.
 const PREFS_KEY = 'spider-workout.preferences'
 const ACTIVE_KEY = 'spider-workout.active-session'
 

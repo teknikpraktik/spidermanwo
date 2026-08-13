@@ -2,10 +2,10 @@
  * Short synthesised cues. No audio files, so nothing to download and nothing to
  * cache — and no franchise audio anywhere near the product.
  *
- * The app is silent during normal work: cues exist only for the start sequence,
- * the final ten seconds and the completion signal.
+ * Cues exist for the start sequence, each completed round, the final ten
+ * seconds and the finish. Everything else is silent.
  */
-type CueName = 'countdown' | 'go' | 'final' | 'complete'
+type CueName = 'countdown' | 'go' | 'round' | 'final' | 'complete'
 
 type Tone = {
   frequency: number
@@ -21,6 +21,12 @@ const CUES: Record<CueName, Tone[]> = {
   go: [
     { frequency: 784, at: 0, duration: 0.5, gain: 0.55 },
     { frequency: 1046.5, at: 0.02, duration: 0.48, gain: 0.4 },
+  ],
+  // Fires often, so it is short, quiet and rises: confirmation, not an alarm.
+  // Deliberately unlike the square-wave final countdown beep.
+  round: [
+    { frequency: 659.25, at: 0, duration: 0.06, gain: 0.3 },
+    { frequency: 987.77, at: 0.055, duration: 0.11, gain: 0.34 },
   ],
   final: [{ frequency: 880, at: 0, duration: 0.11, gain: 0.55, type: 'square' }],
   complete: [

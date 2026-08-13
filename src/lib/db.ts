@@ -8,6 +8,8 @@
 import type { WorkoutRecord } from './workout'
 import { WORKOUT_DURATION_SECONDS, totalsForRounds } from './workout'
 
+// Kept as-is through the rename: an existing device's history lives under this
+// database name.
 const DB_NAME = 'spider-workout'
 const DB_VERSION = 1
 const STORE = 'workouts'

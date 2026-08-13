@@ -1,9 +1,9 @@
 {
-  "name": "spider-workout",
+  "name": "spiderman-workout",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Spider Workout — 5 Pull Ups, 10 Push Ups, 15 Air Squats. AMRAP 20 minutes.",
+  "description": "Spiderman Workout — 5 Pull Ups, 10 Push Ups, 15 Air Squats. AMRAP 20 minutes.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

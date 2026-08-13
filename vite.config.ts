@@ -15,8 +15,8 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
       },
       manifest: {
-        name: 'Spider Workout',
-        short_name: 'Spider',
+        name: 'Spiderman Workout',
+        short_name: 'Spiderman',
         description:
           '5 Pull Ups. 10 Push Ups. 15 Air Squats. As many complete rounds as possible in 20 minutes.',
         lang: 'en',

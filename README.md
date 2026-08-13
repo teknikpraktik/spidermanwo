@@ -1,4 +1,4 @@
-# Spider Workout
+# Spiderman Workout
 
 One workout. No settings to fiddle with, no account, no cloud.
 
@@ -73,8 +73,13 @@ variable fonts under the SIL Open Font License (`public/fonts/OFL-NOTICE.txt`).
 Every number in the app is set in Nunito: its digits are uniform width, so the
 timer does not shift sideways as it counts down.
 
-No Marvel, Spider-Man, Sony or Disney assets are used, referenced or required.
-"Spider Workout" is a working name.
+No Marvel, Spider-Man, Sony or Disney artwork, logos, costumes, fonts or audio
+are used, referenced or required — every asset here is original to this project.
+
+Note that the product name itself is another matter: "Spiderman" is close enough
+to a Marvel trademark that publishing under it carries a real risk of a takedown
+or an app store rejection. A distinct name would need to be chosen before any
+public release.
 
 ## Deployment
 

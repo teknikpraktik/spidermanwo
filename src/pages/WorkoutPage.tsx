@@ -5,6 +5,7 @@ import { ExerciseStrip } from '../components/ExerciseStrip'
 import { WorkoutTimer } from '../components/WorkoutTimer'
 import { WebBackdrop } from '../components/WebBackdrop'
 import { useWakeLock } from '../hooks/useWakeLock'
+import { playCue } from '../lib/audio'
 import type { ActiveSession } from '../lib/storage'
 
 type WorkoutPageProps = {
@@ -37,9 +38,13 @@ export function WorkoutPage({
   const handleRoundComplete = useCallback(() => {
     const now = Date.now()
     if (now - lastTapAt.current < DOUBLE_TAP_GUARD_MS) return
+    // No round, and so no cue, once the clock has run out.
+    if (now >= Date.parse(session.targetEndAt)) return
+
     lastTapAt.current = now
     onCompleteRound()
-  }, [onCompleteRound])
+    playCue('round', soundEnabled)
+  }, [onCompleteRound, session.targetEndAt, soundEnabled])
 
   const handleFinalCountdown = useCallback(() => setIsFinalCountdown(true), [])
 

@@ -70,7 +70,7 @@ export function HistoryPage({ navigate }: { navigate: Navigate }) {
         <div className="empty-state">
           <p className="empty-state__title display">No workouts yet</p>
           <p className="empty-state__body">
-            Complete your first Spider Workout to start your history.
+            Complete your first Spiderman Workout to start your history.
           </p>
         </div>
       ) : null}
