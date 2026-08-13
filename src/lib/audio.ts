@@ -14,7 +14,11 @@ type Tone = {
   duration: number
   gain: number
   type?: OscillatorType
+  /** Seconds to reach full gain. Longer is softer. */
+  attack?: number
 }
+
+const DEFAULT_ATTACK = 0.012
 
 const CUES: Record<CueName, Tone[]> = {
   countdown: [{ frequency: 523.25, at: 0, duration: 0.14, gain: 0.5 }],
@@ -22,11 +26,12 @@ const CUES: Record<CueName, Tone[]> = {
     { frequency: 784, at: 0, duration: 0.5, gain: 0.55 },
     { frequency: 1046.5, at: 0.02, duration: 0.48, gain: 0.4 },
   ],
-  // Fires often, so it is short, quiet and rises: confirmation, not an alarm.
-  // Deliberately unlike the square-wave final countdown beep.
+  // Fires often, so it is short and soft: confirmation, not an alarm. An
+  // octave below the other cues and a pure sine, which has no harmonics to
+  // make it bright — a low thud rather than a beep.
   round: [
-    { frequency: 659.25, at: 0, duration: 0.06, gain: 0.3 },
-    { frequency: 987.77, at: 0.055, duration: 0.11, gain: 0.34 },
+    { frequency: 329.63, at: 0, duration: 0.08, gain: 0.34, type: 'sine', attack: 0.028 },
+    { frequency: 493.88, at: 0.07, duration: 0.17, gain: 0.36, type: 'sine', attack: 0.028 },
   ],
   final: [{ frequency: 880, at: 0, duration: 0.11, gain: 0.55, type: 'square' }],
   complete: [
@@ -92,10 +97,10 @@ export function playCue(cue: CueName, soundEnabled: boolean): void {
       oscillator.type = tone.type ?? 'triangle'
       oscillator.frequency.setValueAtTime(tone.frequency, toneStart)
 
-      // Fast attack, exponential release: reads as a crisp beep and avoids
-      // clicks at the edges.
+      // Exponential attack and release: no clicks at either edge. A slower
+      // attack takes the edge off and makes the cue sound softer.
       envelope.gain.setValueAtTime(0.0001, toneStart)
-      envelope.gain.exponentialRampToValueAtTime(tone.gain, toneStart + 0.012)
+      envelope.gain.exponentialRampToValueAtTime(tone.gain, toneStart + (tone.attack ?? DEFAULT_ATTACK))
       envelope.gain.exponentialRampToValueAtTime(0.0001, toneEnd)
 
       oscillator.connect(envelope)

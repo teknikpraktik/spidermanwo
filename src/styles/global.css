@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    Spiderman Workout — rounded comic-book design system.
-   Deep navy ground, red for identity, green for the one action you take while
-   training, off-white type. Soft geometry, generous radii, no sharp corners.
+   Deep navy ground, green for the actions that get you training, red for
+   identity and results, off-white type. Soft geometry, no sharp corners.
    All artwork is original; no franchise assets are used.
 --------------------------------------------------------------------------- */
 
@@ -33,7 +33,7 @@
   --red-bright: #ff2d4f;
   --red-deep: #8f0019;
 
-  /* The one control pressed during a workout reads as "go", not "stop". */
+  /* The controls that get you training read as "go", not "stop". */
   --go: #0a9159;
   --go-bright: #16b16f;
   --go-deep: #05613a;
@@ -356,8 +356,9 @@ img {
   transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
 }
 
-/* The two hero buttons share a shape: rounded slab with a solid bottom edge
-   that compresses when pressed. */
+/* The two hero buttons share a look: a green rounded slab with a solid bottom
+   edge that compresses when pressed. Green is the colour of doing the workout;
+   red is reserved for identity and for results. */
 .btn--start,
 .btn--round-complete {
   width: 100%;
@@ -366,24 +367,24 @@ img {
   letter-spacing: 0.01em;
   color: var(--white);
   border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--go-bright) 0%, var(--go) 62%);
 }
 
 .btn--start {
   font-size: clamp(1.6rem, 7.5vw, 2.1rem);
   padding: 18px 22px;
-  background: linear-gradient(180deg, var(--red-bright) 0%, var(--red) 60%);
-  box-shadow: 0 7px 0 var(--red-deep), var(--shadow-soft);
+  box-shadow: 0 7px 0 var(--go-deep), var(--shadow-soft);
 }
 
 .btn--round-complete {
   font-size: min(clamp(1.6rem, 9vw, 2.7rem), 8.5vh);
-  background: linear-gradient(180deg, var(--go-bright) 0%, var(--go) 62%);
   box-shadow: 0 9px 0 var(--go-deep), var(--shadow-soft);
 }
 
 .btn--start:active {
   transform: translateY(5px);
-  box-shadow: 0 2px 0 var(--red-deep);
+  box-shadow: 0 3px 0 var(--go-deep);
+  background: var(--go-bright);
 }
 
 .btn--round-complete:active {
