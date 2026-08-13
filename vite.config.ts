@@ -16,7 +16,9 @@ export default defineConfig({
       },
       manifest: {
         name: 'Spiderman Workout',
-        short_name: 'Spiderman',
+        // The label under the home screen icon: short enough not to be
+        // truncated on either platform.
+        short_name: 'Spiderman WO',
         description:
           '5 Pull Ups. 10 Push Ups. 15 Air Squats. As many complete rounds as possible in 20 minutes.',
         lang: 'en',
